@@ -1,0 +1,61 @@
+== 10:00 golpe: a vítima manda R$ 5.000,00; em dez minutos o dinheiro está espalhado ==
+
+== 13:00 contestação: rastreio ==
+Pix contestado T0001: vitima -> laranja1, R$ 5.000,00
+
+nível  conta               recebeu       repassou          retém
+1      laranja1        R$ 5.000,00    R$ 4.500,00      R$ 500,00
+2      laranja2        R$ 3.000,00    R$ 2.800,00      R$ 200,00
+2      laranja3        R$ 1.500,00      R$ 400,00    R$ 1.100,00
+3      laranja4        R$ 2.000,00    R$ 1.500,00      R$ 500,00
+3      loja              R$ 400,00        R$ 0,00      R$ 400,00
+
+alcançável R$ 2.700,00 · sacado R$ 2.300,00 · além do rastreio R$ 0,00 · voltou sozinho R$ 0,00
+
+== notificações de infração e bloqueios ==
+notificação conta      nível     reclamado     bloqueado     devolvido  situação
+MED-0001/1  laranja1   1       R$ 2.800,00     R$ 650,00       R$ 0,00  OPEN
+MED-0001/2  laranja2   2         R$ 200,00     R$ 200,00       R$ 0,00  OPEN
+MED-0001/3  laranja3   2       R$ 1.100,00   R$ 1.100,00       R$ 0,00  OPEN
+MED-0001/4  laranja4   3         R$ 500,00     R$ 500,00       R$ 0,00  OPEN
+MED-0001/5  loja       3         R$ 400,00     R$ 400,00       R$ 0,00  OPEN
+
+== dia 1: três instituições aceitam, a loja comprova a venda ==
+notificação conta      nível     reclamado     bloqueado     devolvido  situação
+MED-0001/1  laranja1   1       R$ 2.800,00       R$ 0,00     R$ 650,00  PARTIALLY_REFUNDED
+MED-0001/2  laranja2   2         R$ 200,00       R$ 0,00     R$ 200,00  REFUNDED
+MED-0001/3  laranja3   2       R$ 1.100,00       R$ 0,00   R$ 1.100,00  REFUNDED
+MED-0001/4  laranja4   3         R$ 500,00     R$ 500,00       R$ 0,00  OPEN
+MED-0001/5  loja       3         R$ 400,00       R$ 0,00       R$ 0,00  REJECTED
+
+== dia 91: a instituição da laranja4 nunca respondeu; R$ 1.000,00 caíram na laranja1 no dia 20 ==
+notificação conta      nível     reclamado     bloqueado     devolvido  situação
+MED-0001/1  laranja1   1       R$ 2.800,00       R$ 0,00   R$ 1.650,00  PARTIALLY_REFUNDED
+MED-0001/2  laranja2   2         R$ 200,00       R$ 0,00     R$ 200,00  REFUNDED
+MED-0001/3  laranja3   2       R$ 1.100,00       R$ 0,00   R$ 1.100,00  REFUNDED
+MED-0001/4  laranja4   3         R$ 500,00       R$ 0,00       R$ 0,00  EXPIRED
+MED-0001/5  loja       3         R$ 400,00       R$ 0,00       R$ 0,00  REJECTED
+
+== trilha de auditoria ==
+01/12 13:00  CONTESTED                R$ 5.000,00
+01/12 13:00  REPORT_OPENED laranja1   R$ 650,00
+01/12 13:00  REPORT_OPENED laranja2   R$ 200,00
+01/12 13:00  REPORT_OPENED laranja3   R$ 1.100,00
+01/12 13:00  REPORT_OPENED laranja4   R$ 500,00
+01/12 13:00  REPORT_OPENED loja       R$ 400,00
+02/12 10:00  ACCEPTED      laranja1   R$ 2.800,00
+02/12 10:00  REFUNDED      laranja1   R$ 650,00
+02/12 10:00  ACCEPTED      laranja2   R$ 200,00
+02/12 10:00  REFUNDED      laranja2   R$ 200,00
+02/12 10:00  ACCEPTED      laranja3   R$ 1.100,00
+02/12 10:00  REFUNDED      laranja3   R$ 1.100,00
+02/12 10:00  REJECTED      loja       R$ 0,00
+02/12 10:00  RELEASED      loja       R$ 400,00
+08/12 13:00  SLA_BREACH    laranja4   R$ 0,00
+12/12 13:00  EXPIRED       laranja4   R$ 0,00
+12/12 13:00  RELEASED      laranja4   R$ 500,00
+21/12 11:00  REFUNDED      laranja1   R$ 1.000,00
+02/03 10:00  CASE_CLOSED              R$ 2.950,00
+
+caso MED-0001 CLOSED: recuperado R$ 2.950,00 de R$ 5.000,00 (59%), saldo da vítima R$ 5.950,00
+contas marcadas: laranja1, laranja2, laranja3
